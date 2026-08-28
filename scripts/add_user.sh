@@ -58,14 +58,22 @@ user_payload=$(jq -nc \
 
 # LiteLLM user creation is intentionally idempotent. If the user already
 # exists, continue and create a new key associated with the same user.
-if response=$(request POST /user/new "$user_payload" 2>&1); then
+user_response=""
+if user_response=$(request POST /user/new "$user_payload" 2>&1); then
     echo "[OK] LiteLLM user created: $user_id"
-elif [[ "$response" == *"already exists"* || "$response" == *"already_exist"* || "$response" == *"Duplicate"* ]]; then
-    echo "[OK] LiteLLM user already exists: $user_id"
 else
-    echo "[ERROR] Could not create LiteLLM user: $response" >&2
+    if [[ "$user_response" == *"already exists"* || "$user_response" == *"already_exist"* || "$user_response" == *"Duplicate"* ]]; then
+        echo "[ERROR] LiteLLM user already exists: $user_id; refusing to create another key" >&2
+        echo "        Use the existing key in ${USERS_FILE}, or remove the user first." >&2
+        exit 1
+    fi
+    echo "[ERROR] Could not create LiteLLM user: $user_response" >&2
     exit 1
 fi
+
+# Some LiteLLM versions create the first virtual key as part of /user/new.
+# Reuse it instead of creating a duplicate key.
+key=$(jq -r '.key // .token // empty' <<<"$user_response" 2>/dev/null || true)
 
 key_payload=$(jq -nc \
     --arg id "$user_id" --arg email "$email" --arg name "$name" '
@@ -78,8 +86,10 @@ key_payload=$(jq -nc \
       }
     }')
 
-key_response=$(request POST /key/generate "$key_payload")
-key=$(jq -r '.key // .token // empty' <<<"$key_response")
+if [[ -z "$key" || "$key" == "null" ]]; then
+    key_response=$(request POST /key/generate "$key_payload")
+    key=$(jq -r '.key // .token // empty' <<<"$key_response")
+fi
 
 if [[ -z "$key" || "$key" == "null" ]]; then
     echo "[ERROR] LiteLLM did not return a key: $key_response" >&2

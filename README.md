@@ -218,7 +218,8 @@ Lo script:
 5. stampa la chiave una sola volta a schermo;
 6. salva `nome email chiave` in `users.md` con permessi 600.
 
-`users.md` e il lock degli utenti sono esclusi da Git. La chiave amministrativa
+Lo script rifiuta una seconda esecuzione per lo stesso indirizzo, così non
+crea chiavi duplicate. `users.md` e il lock degli utenti sono esclusi da Git. La chiave amministrativa
 va usata solo per questa operazione, mai distribuita agli utenti.
 
 La sincronizzazione utenti è eseguita ogni dieci minuti da
