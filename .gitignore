@@ -1,0 +1,26 @@
+# Runtime data and local secrets
+.venv/
+**/__pycache__/
+*.py[cod]
+*.log
+*.lock
+.env
+.env.*
+!.env.example
+
+hf_cache/*
+!hf_cache/.gitignore
+models/*
+!models/.gitignore
+logs/*
+!logs/.gitignore
+registry/*
+!registry/.gitignore
+litellm/postgres_data
+proxy/venv/*
+!proxy/venv/.gitignore
+litellm/venv/*
+!litellm/venv/.gitignore
+models_to_serve.conf.save
+models_to_serve.conf.withgptoss
+LOG_LH.md

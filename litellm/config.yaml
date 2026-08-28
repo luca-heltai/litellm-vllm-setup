@@ -1,0 +1,18 @@
+model_list: []
+
+general_settings:
+  master_key: sk-change-this
+
+router_settings:
+  routing_strategy: least-busy
+  num_retries: 3
+  timeout: 600
+  cooldown_time: 60
+  allowed_fails: 2
+  timeout: 600
+  enable_pre_call_check: true
+
+litellm_settings:
+  drop_params: true
+  callbacks:
+    - scripts.litellm_codex_vllm_patch.codex_vllm_role_patch
