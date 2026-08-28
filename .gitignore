@@ -4,6 +4,7 @@
 *.py[cod]
 *.log
 *.lock
+users.md
 .env
 .env.*
 !.env.example

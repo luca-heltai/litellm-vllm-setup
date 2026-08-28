@@ -198,6 +198,35 @@ Per un test completo, attendere che un job sia `RUNNING`, verificare l'endpoint
 sul nodo GPU, eseguire la sincronizzazione e poi inviare una richiesta OpenAI a
 LiteLLM.
 
+## Gestione utenti
+
+Un amministratore può creare un utente LiteLLM e una chiave personale con:
+
+```bash
+export LITELLM_URL=http://localhost:4000
+export LITELLM_MASTER_KEY=...
+scripts/add_user.sh "Pinco Palla pinco.palla@mail.com"
+```
+
+Lo script:
+
+1. crea un utente LiteLLM con ruolo `internal_user`;
+2. crea una virtual key associata all'utente;
+3. lascia omesso il filtro dei modelli, quindi la chiave può usare tutti i
+   modelli registrati;
+4. abilita il normale tracciamento LiteLLM per utente e chiave;
+5. stampa la chiave una sola volta a schermo;
+6. salva `nome email chiave` in `users.md` con permessi 600.
+
+`users.md` e il lock degli utenti sono esclusi da Git. La chiave amministrativa
+va usata solo per questa operazione, mai distribuita agli utenti.
+
+Il manuale distribuibile agli utenti è:
+
+```text
+USER_GUIDE.md
+```
+
 ## Sicurezza
 
 Non committare token Hugging Face, chiavi LiteLLM o password PostgreSQL. Usare
