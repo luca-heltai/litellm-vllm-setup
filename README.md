@@ -166,9 +166,9 @@ le GPU fuori dalla propria allocazione.
 ## Cron
 
 Usare `scripts/cron.example` come modello e aggiungere le righe al proprio
-crontab dopo aver sostituito `/path/to/vllm-serving` con il percorso reale. I due processi
+crontab dopo aver sostituito `/path/to/vllm-serving` con il percorso reale. I tre processi
 sono indipendenti: il primo mantiene i job desiderati, il secondo aggiorna
-LiteLLM in base allo stato live.
+LiteLLM in base allo stato live e il terzo sincronizza gli utenti.
 
 ## Occupazione abusiva delle GPU
 
@@ -220,6 +220,13 @@ Lo script:
 
 `users.md` e il lock degli utenti sono esclusi da Git. La chiave amministrativa
 va usata solo per questa operazione, mai distribuita agli utenti.
+
+La sincronizzazione utenti è eseguita ogni dieci minuti da
+`scripts/sync_litellm_users.sh`. Lo script legge gli identificativi derivati
+dalle email presenti in `users.md`, interroga `/user/list` e cancella da LiteLLM
+solo gli utenti gestiti da questo sistema che non sono più presenti nel file.
+Utenti LiteLLM con identificativi differenti non vengono toccati. La
+sincronizzazione usa un lock separato e richiede `LITELLM_MASTER_KEY`.
 
 Il manuale distribuibile agli utenti è:
 

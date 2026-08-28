@@ -2,3 +2,4 @@
 # Replace /path/to/vllm-serving with the checkout directory.
 */10 * * * * cd /path/to/vllm-serving/scripts && ./serve_vllm_models.sh >> /path/to/vllm-serving/logs/cron_serve_models.log 2>&1
 */10 * * * * cd /path/to/vllm-serving/scripts && ./sync_litellm_slurm.sh >> /path/to/vllm-serving/logs/cron_sync_litellm.log 2>&1
+*/10 * * * * cd /path/to/vllm-serving/scripts && ./sync_litellm_users.sh >> /path/to/vllm-serving/logs/cron_sync_users.log 2>&1
